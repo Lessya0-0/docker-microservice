@@ -1,11 +1,11 @@
 version: '3.8'
 
 services:
-  text-analyzer:
+  log-analyzer:
     build: 
       context: .
       dockerfile: Dockerfile
-    container_name: text_analyzer_api
+    container_name: log_analyzer_api
     env_file:
       - .env
     environment:
@@ -25,4 +25,4 @@ services:
 
 volumes:
   app_logs:
-    name: text_analyzer_logs
+    name: log_analyzer_logs

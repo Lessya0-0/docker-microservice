@@ -25,11 +25,11 @@ echo [INFO] Starting service in background...
 docker-compose up -d
 echo [INFO] Waiting for service to start (5 seconds)...
 timeout /t 5 /nobreak >nul
-docker ps --filter "name=text_api"
+docker ps --filter "name=log_api"
 goto end
 
 :logs
-docker-compose logs -f text-analyzer
+docker-compose logs -f log-analyzer
 goto end
 
 :test
