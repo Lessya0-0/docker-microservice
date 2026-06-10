@@ -1,0 +1,11 @@
+# Переменные окружения (игнорируем все .env, кроме .env.example)
+.env
+.env.*
+!.env.example
+
+# Python и виртуальное окружение
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

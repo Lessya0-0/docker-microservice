@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  text-analyzer:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: text_analyzer_api
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "${APP_PORT:-8000}:${APP_PORT:-8000}"
+    restart: unless-stopped
+    volumes:
+      # Демонстрация работы с томами (например, для будущих логов)
+      - app_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:${APP_PORT:-8000}/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  app_logs:
+    name: text_analyzer_logs
